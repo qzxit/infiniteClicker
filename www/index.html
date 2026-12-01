@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090914">
+<title>INFINITE CLICKER</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090914;--panel:#111225;--panel2:#171932;--line:#292b50;--purple:#a855f7;--cyan:#42e8ff;--text:#f4f2ff;--muted:#9294b8;--green:#6df7b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#28204f 0%,#0d0d1d 45%,#070710 100%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer} .app{max-width:1120px;margin:auto;padding:22px 18px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.logo{font:800 20px Orbitron,sans-serif;letter-spacing:2px}.logo span{color:var(--cyan);text-shadow:0 0 16px #42e8ff88}
+.version{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.header-right{display:flex;gap:8px}.small-btn{background:#17182e;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat,.panel{background:linear-gradient(145deg,#15162cdd,#101122ee);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 40px #0003}
+.stat{padding:15px 17px}.stat-label{color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.stat-value{font:700 clamp(17px,3vw,25px) Orbitron,sans-serif;margin-top:8px;overflow-wrap:anywhere}.stat-sub{font-size:11px;color:var(--cyan);margin-top:5px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px}
+.core-panel{min-height:510px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:25px}
+.core-panel:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#7c3aed18,transparent 68%);pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.balance{font:800 clamp(30px,6vw,48px) Orbitron,sans-serif;margin:12px 0 4px;text-shadow:0 0 24px #a855f755}
+.balance-caption{font-size:12px;color:var(--muted)}
+.core-wrap{height:290px;width:290px;max-width:80vw;display:grid;place-items:center;position:relative;margin:8px 0}
+.ring{position:absolute;border-radius:50%;border:1px solid #a855f755;inset:13px;animation:spin 18s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);top:18px;left:42px}
+.ring:after{top:auto;left:auto;bottom:27px;right:24px;background:var(--purple);box-shadow:0 0 14px var(--purple)}
+.ring.two{inset:31px;border-style:dashed;border-color:#42e8ff55;animation:spin 25s linear infinite reverse}
+.ring.three{inset:48px;border-color:#ffffff22;animation-duration:32s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{width:155px;height:155px;border-radius:50%;border:1px solid #d9c5ff99;background:radial-gradient(circle at 35% 30%,#f4d8ff 0%,#b36aff 12%,#7427d8 36%,#21104e 67%,#090914 100%);box-shadow:0 0 25px #a855f7,0 0 65px #8b5cf688,inset 0 0 28px #fff8;position:relative;z-index:2;transition:transform .08s;display:grid;place-items:center;user-select:none;-webkit-tap-highlight-color:transparent}
+.core:after{content:"";position:absolute;inset:14px;border:1px solid #ffffff55;border-radius:50%}
+.core span{font:800 25px Orbitron,sans-serif;text-shadow:0 0 14px white}
+.core:active{transform:scale(.94)}
+.core.pulse{animation:pulse .23s ease-out}@keyframes pulse{50%{filter:brightness(1.5);transform:scale(1.06)}}
+.click-hint{font-size:12px;color:var(--muted);margin-top:0}.click-power{color:var(--green);font-weight:700}
+.tabs{display:flex;gap:7px;margin-bottom:12px}.tab{flex:1;border:1px solid var(--line);background:#111225;border-radius:10px;padding:11px 6px;color:var(--muted);font-size:12px;font-weight:700}.tab.active{background:#33204d;border-color:#8b5cf7;color:white;box-shadow:0 0 18px #8b5cf722}
+.content-panel{padding:16px;min-height:510px}.section-title{font:700 14px Orbitron,sans-serif;letter-spacing:1px;margin:3px 0 13px}
+.shop-list{display:flex;flex-direction:column;gap:9px;max-height:430px;overflow:auto;padding-right:3px}
+.upgrade{display:grid;grid-template-columns:43px 1fr auto;gap:10px;align-items:center;padding:12px;background:#191a33;border:1px solid #2c2e53;border-radius:13px;transition:.15s}
+.upgrade:hover{border-color:#8055c7;transform:translateY(-1px)}.upgrade-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#39245c,#1b2140);display:grid;place-items:center;font-size:21px}
+.upgrade-name{font-weight:700;font-size:12px}.upgrade-desc{font-size:10px;color:var(--muted);margin-top:4px}.upgrade-level{font-size:10px;color:var(--cyan);margin-top:5px}
+.buy{border:1px solid #7044aa;background:linear-gradient(145deg,#7137b5,#482478);padding:9px 10px;border-radius:9px;font-size:11px;font-weight:800;min-width:83px}.buy:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.mini-panel{padding:16px}.mini-title{font:700 12px Orbitron,sans-serif;letter-spacing:1px;margin-bottom:10px}.progress{height:7px;background:#292a48;border-radius:9px;overflow:hidden;margin:10px 0}.progress>div{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0%;transition:width .3s}
+.prestige-btn{width:100%;border:1px solid #a855f7;background:linear-gradient(90deg,#57258a,#292052);border-radius:11px;padding:12px;font-weight:800;font-size:12px;margin-top:8px}.prestige-btn:disabled{opacity:.35;cursor:not-allowed}
+.achievement{font-size:11px;color:var(--muted);padding:8px 0;border-bottom:1px solid #292a48}.achievement.done{color:var(--green)}.achievement:last-child{border:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#252044;border:1px solid #8b5cf7;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.float{position:absolute;z-index:5;font:800 18px Orbitron,sans-serif;color:#9df8ff;text-shadow:0 0 12px #42e8ff;pointer-events:none;animation:float .75s ease-out forwards}@keyframes float{to{transform:translateY(-75px) scale(1.25);opacity:0}}
+footer{text-align:center;color:#555777;font-size:10px;letter-spacing:2px;margin-top:22px}
+@media(max-width:760px){.app{padding:16px 12px 35px}.main{grid-template-columns:1fr}.core-panel{min-height:430px}.content-panel{min-height:420px}.stats{gap:7px}.stat{padding:12px 10px}.stat-label{font-size:9px}.stat-value{font-size:16px}.bottom-grid{grid-template-columns:1fr}.core-wrap{height:260px;width:260px}.core{width:140px;height:140px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div><div class="logo">INFINITE <span>CLICKER</span></div><div class="version">BUILD 001 • THE CORE AWAKENS</div></div>
+ <div class="header-right"><button class="small-btn" id="soundBtn">SOUND: OFF</button><button class="small-btn" id="resetBtn">RESET</button></div>
+</header>
+<section class="stats">
+ <div class="stat"><div class="stat-label">Total earned</div><div class="stat-value" id="total">0</div><div class="stat-sub">ALL-TIME COINS</div></div>
+ <div class="stat"><div class="stat-label">Per second</div><div class="stat-value" id="cps">0</div><div class="stat-sub">PASSIVE INCOME</div></div>
+ <div class="stat"><div class="stat-label">Prestige shards</div><div class="stat-value" id="shards">0</div><div class="stat-sub">×<span id="mult">1.00</span> GLOBAL MULTIPLIER</div></div>
+</section>
+<main class="main">
+ <section class="panel core-panel" id="corePanel">
+  <div class="eyebrow">ENERGY CORE • LEVEL <span id="coreLevel">1</span></div>
+  <div class="balance" id="balance">0</div><div class="balance-caption">ENERGY CREDITS</div>
+  <div class="core-wrap" id="coreWrap">
+   <div class="ring"></div><div class="ring two"></div><div class="ring three"></div>
+   <button class="core" id="core" aria-label="Tap the energy core"><span>∞</span></button>
+  </div>
+  <div class="click-hint">TAP THE CORE TO GENERATE ENERGY</div>
+  <div class="click-hint" style="margin-top:8px">PER CLICK: <span class="click-power" id="clickPower">+1</span></div>
+ </section>
+ <section class="panel content-panel">
+  <div class="tabs">
+   <button class="tab active" data-tab="shop">UPGRADES</button><button class="tab" data-tab="boosts">BOOSTS</button><button class="tab" data-tab="stats">STATS</button>
+  </div>
+  <div id="shopView"><div class="section-title">CORE EXPANSION</div><div class="shop-list" id="shopList"></div></div>
+  <div id="boostsView" hidden><div class="section-title">TEMPORARY BOOSTS</div><div class="upgrade"><div class="upgrade-icon">⚡</div><div><div class="upgrade-name">OVERDRIVE</div><div class="upgrade-desc">Double click power for 30 seconds</div><div class="upgrade-level" id="overdriveStatus">READY TO ACTIVATE</div></div><button class="buy" id="overdriveBtn">ACTIVATE</button></div><div class="upgrade" style="margin-top:9px"><div class="upgrade-icon">☄️</div><div><div class="upgrade-name">ENERGY SURGE</div><div class="upgrade-desc">Instantly gain 60 seconds of passive income</div><div class="upgrade-level">COST: 250 × BASE CPS</div></div><button class="buy" id="surgeBtn">USE</button></div></div>
+  <div id="statsView" hidden><div class="section-title">YOUR RUN</div><div class="achievement">Total clicks <b id="sClicks" style="float:right;color:white">0</b></div><div class="achievement">Upgrades purchased <b id="sUpgrades" style="float:right;color:white">0</b></div><div class="achievement">Lifetime earned <b id="sLifetime" style="float:right;color:white">0</b></div><div class="achievement">Current run <b id="sRun" style="float:right;color:white">0</b></div><div class="achievement">Play time <b id="sTime" style="float:right;color:white">0m</b></div></div>
+ </section>
+</main>
+<section class="bottom-grid">
+ <div class="panel mini-panel">
+  <div class="mini-title">PRESTIGE PROTOCOL</div>
+  <div style="font-size:11px;color:var(--muted)">Reset your current run to earn permanent shards. Each shard increases all income by 10%.</div>
+  <div class="progress"><div id="prestigeProgress"></div></div>
+  <div style="font-size:11px;color:var(--muted)" id="prestigeHint">Earn 100,000 total credits to unlock prestige.</div>
+  <button class="prestige-btn" id="prestigeBtn" disabled>PRESTIGE • LOCKED</button>
+ </div>
+ <div class="panel mini-panel">
+  <div class="mini-title">ACHIEVEMENTS</div>
+  <div id="achievements">
+   <div class="achievement" id="ach1">○ First contact — make 1 click</div>
+   <div class="achievement" id="ach2">○ Getting started — earn 1,000 credits</div>
+   <div class="achievement" id="ach3">○ Automation — reach 10 credits/sec</div>
+   <div class="achievement" id="ach4">○ Singularity — reach 100,000 credits</div>
+  </div>
+ </div>
+</section>
+<footer>INFINITE CLICKER • BUILT TO GO ON FOREVER</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>{if(!Number.isFinite(n))return "∞";if(n<1000)return Math.floor(n).toLocaleString("en-US");const units=["K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc"];let i=-1;while(n>=1000&&i<units.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2)+units[i]};
+const definitions=[
+ {id:"finger",name:"Stronger Fingers",desc:"+1 base click power",icon:"👆",base:15,growth:1.17,click:1},
+ {id:"cursor",name:"Auto Cursor",desc:"+0.5 credits per second",icon:"🖱️",base:60,growth:1.18,cps:.5},
+ {id:"drone",name:"Mining Drone",desc:"+3 credits per second",icon:"🛸",base:250,growth:1.19,cps:3},
+ {id:"reactor",name:"Mini Reactor",desc:"+12 credits per second",icon:"⚛️",base:1100,growth:1.20,cps:12},
+ {id:"quantum",name:"Quantum Engine",desc:"+55 credits per second",icon:"💠",base:6000,growth:1.21,cps:55},
+ {id:"dimension",name:"Dimensional Rift",desc:"+250 credits per second",icon:"🌀",base:35000,growth:1.22,cps:250},
+ {id:"singularity",name:"Singularity",desc:"+1,200 credits per second",icon:"🌌",base:200000,growth:1.23,cps:1200}
+];
+let state={coins:0,total:0,lifetime:0,clicks:0,shards:0,levels:{},purchased:0,started:Date.now(),sound:false,overdriveUntil:0,last:Date.now(),runEarned:0};
+definitions.forEach(d=>state.levels[d.id]=0);
+let saveTimer,toastTimer;
+function load(){try{let s=JSON.parse(localStorage.getItem("infiniteClickerSave"));if(s){state={...state,...s,levels:{...state.levels,...s.levels}};let elapsed=Math.min(8*3600,Math.max(0,(Date.now()-(s.last||Date.now()))/1000));let gain=getCps()*elapsed*0.65;if(gain>0){state.coins+=gain;state.total+=gain;state.lifetime+=gain;state.runEarned+=gain;setTimeout(()=>toast("WELCOME BACK • +"+fmt(gain)+" OFFLINE CREDITS"),400)}}}catch(e){}state.last=Date.now()}
+function save(){state.last=Date.now();localStorage.setItem("infiniteClickerSave",JSON.stringify(state))}
+function mult(){return 1+state.shards*.1}
+function getClick(){let base=1+state.levels.finger;return base*mult()*(Date.now()<state.overdriveUntil?2:1)}
+function getCps(){return definitions.reduce((a,d)=>a+(d.cps||0)*state.levels[d.id],0)*mult()}
+function cost(d){return Math.floor(d.base*Math.pow(d.growth,state.levels[d.id]))}
+function earn(n){state.coins+=n;state.total+=n;state.lifetime+=n;state.runEarned+=n}
+function setToast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
+function toast(t){setToast(t)}
+function clickCore(e){let amount=getClick();earn(amount);state.clicks++;let c=$("core");c.classList.remove("pulse");void c.offsetWidth;c.classList.add("pulse");let rect=$("coreWrap").getBoundingClientRect();let x=e&&e.clientX?e.clientX:rect.left+rect.width/2;let y=e&&e.clientY?e.clientY:rect.top+rect.height/2;let f=document.createElement("div");f.className="float";f.textContent="+"+fmt(amount);f.style.left=(x-rect.left-25)+"px";f.style.top=(y-rect.top-10)+"px";$("coreWrap").appendChild(f);setTimeout(()=>f.remove(),800);if(state.sound)beep(420,.035);render()}
+function buy(id){let d=definitions.find(x=>x.id===id),price=cost(d);if(state.coins<price)return;state.coins-=price;state.levels[id]++;state.purchased++;if(state.sound)beep(620,.05);render()}
+function renderShop(){let list=$("shopList");list.innerHTML="";definitions.forEach(d=>{let price=cost(d),level=state.levels[d.id];let el=document.createElement("div");el.className="upgrade";el.innerHTML=`<div class="upgrade-icon">${d.icon}</div><div><div class="upgrade-name">${d.name}</div><div class="upgrade-desc">${d.desc}</div><div class="upgrade-level">LEVEL ${level}</div></div><button class="buy" ${state.coins<price?"disabled":""}>${fmt(price)} <small>BUY</small></button>`;el.querySelector("button").onclick=()=>buy(d.id);list.appendChild(el)})}
+function render(){let cps=getCps();$("balance").textContent=fmt(state.coins);$("total").textContent=fmt(state.total);$("cps").textContent=fmt(cps);$("shards").textContent=fmt(state.shards);$("mult").textContent=mult().toFixed(2);$("clickPower").textContent="+"+fmt(getClick());$("coreLevel").textContent=1+Math.floor(state.total/10000);renderShop();$("sClicks").textContent=fmt(state.clicks);$("sUpgrades").textContent=state.purchased;$("sLifetime").textContent=fmt(state.lifetime);$("sRun").textContent=fmt(state.runEarned);$("sTime").textContent=Math.floor((Date.now()-state.started)/60000)+"m";
+let unlocked=state.total>=100000;let shards=Math.floor(Math.sqrt(state.total/100000));$("prestigeProgress").style.width=Math.min(100,state.total/100000*100)+"%";$("prestigeHint").textContent=unlocked?`Prestige available: +${shards} shards`:`${fmt(state.total)} / 100K lifetime credits`;$("prestigeBtn").disabled=!unlocked;$("prestigeBtn").textContent=unlocked?`PRESTIGE • +${shards} SHARDS`:"PRESTIGE • LOCKED";
+achievement("ach1",state.clicks>=1);achievement("ach2",state.total>=1000);achievement("ach3",cps>=10);achievement("ach4",state.total>=100000);
+$("overdriveStatus").textContent=Date.now()<state.overdriveUntil?"ACTIVE • "+Math.ceil((state.overdriveUntil-Date.now())/1000)+"s":"READY TO ACTIVATE";
+$("overdriveBtn").disabled=Date.now()<state.overdriveUntil;$("surgeBtn").disabled=cps<=0;
+}
+function achievement(id,done){let el=$(id);el.classList.toggle("done",done);el.textContent=(done?"✓ ":"○ ")+el.textContent.slice(2)}
+function prestige(){let amount=Math.floor(Math.sqrt(state.total/100000));if(amount<1)return;if(!confirm(`Reset this run and receive ${amount} permanent shards?`))return;state.shards+=amount;state.coins=0;state.total=0;state.runEarned=0;state.levels={};definitions.forEach(d=>state.levels[d.id]=0);state.purchased=0;state.overdriveUntil=0;toast("PRESTIGE COMPLETE • MULTIPLIER INCREASED");render();save()}
+function beep(freq,duration){try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.type="sine";g.gain.value=.025;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.stop(ctx.currentTime+duration)}catch(e){}}
+$("core").addEventListener("pointerdown",clickCore);
+$("prestigeBtn").onclick=prestige;
+$("overdriveBtn").onclick=()=>{if(Date.now()<state.overdriveUntil)return;state.overdriveUntil=Date.now()+30000;toast("OVERDRIVE ACTIVATED • 30 SECONDS");render()};
+$("surgeBtn").onclick=()=>{let cps=getCps();if(cps<=0)return;let amount=cps*60;earn(amount);toast("ENERGY SURGE • +"+fmt(amount));render()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["shop","boosts","stats"].forEach(t=>$(t+"View").hidden=t!==b.dataset.tab)});
+$("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent="SOUND: "+(state.sound?"ON":"OFF");if(state.sound)beep(600,.08)};
+$("resetBtn").onclick=()=>{if(confirm("Delete all progress? This cannot be undone.")){localStorage.removeItem("infiniteClickerSave");location.reload()}};
+load();render();
+setInterval(()=>{let now=Date.now(),dt=Math.min(2,(now-state.last)/1000);state.last=now;let gain=getCps()*dt;if(gain>0)earn(gain);render();},500);
+setInterval(save,5000);window.addEventListener("beforeunload",save);
+</script>
+</body>
+</html>

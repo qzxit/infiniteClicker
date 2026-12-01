@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Infinite Clicker</string>
+    <string name="title_activity_main">Infinite Clicker</string>
+    <string name="package_name">com.pathetic.infiniteclicker</string>
+    <string name="custom_url_scheme">com.pathetic.infiniteclicker</string>
+</resources>
